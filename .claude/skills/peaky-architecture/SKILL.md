@@ -7,7 +7,7 @@ description: >-
 
 # Peaky architecture
 
-**Read [MEMORY.md](../../MEMORY.md) first.**
+**Read [MEMORY.md](../../../MEMORY.md) first.**
 
 ## Stack
 
@@ -23,10 +23,10 @@ description: >-
 
 One `sites:` map — `name`, `loc`, optional `tags`. No `type`, no goals split.
 
-Rule: `sites-and-tags`. Detail: MEMORY, skill `peaky-preset`.
+AGENTS.md § Sites and tags. Detail: MEMORY, skill `peaky-preset`.
 
 ## Removed
 
 Batch CLI (`build`, `bundle`, `mesh`, …), build DAG, `site_suggestions/`, `sites_job` fat preset.
 
-See `.cursor/rules/greenfield-no-backcompat.mdc`.
+See [AGENTS.md](../../../AGENTS.md) § Greenfield.

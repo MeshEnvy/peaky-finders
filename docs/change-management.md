@@ -30,7 +30,7 @@ CI publishes the `## [vX.Y.Z]` body to GitHub Releases. It does **not** auto-gen
 
 EnvyOS distro publish copies the pinned tag section into the distro GitHub Release notes (`./envyos changelog check` requires that heading).
 
-Skill: [`.cursor/skills/peaky-release/SKILL.md`](../.cursor/skills/peaky-release/SKILL.md). Day-to-day entries: [`.cursor/skills/peaky-changelog/SKILL.md`](../.cursor/skills/peaky-changelog/SKILL.md).
+Skill: [`.claude/skills/peaky-release/SKILL.md`](../.claude/skills/peaky-release/SKILL.md). Day-to-day entries: [`.claude/skills/peaky-changelog/SKILL.md`](../.claude/skills/peaky-changelog/SKILL.md).
 
 ## Enforcement
 

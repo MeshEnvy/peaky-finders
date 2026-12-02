@@ -7,14 +7,14 @@ description: >-
 
 # Peaky preset
 
-Read [MEMORY.md](../../MEMORY.md) first.
+Read [MEMORY.md](../../../MEMORY.md) first.
 
 ## Layout
 
-- Global: `$PEAKY_HOME/config.yaml`, `modems.yaml`, `environments.yaml` (`core/home/`)
-- Project: `$PEAKY_HOME/projects/<slug>/config.yaml`
-- Reference: `peaky_home/projects/sample/config.yaml`
-- Model / I/O: `core/preset/` (`Preset`, `load_preset`, `update_preset_yaml_tree`)
+- Project dir: `config.yaml` plus optional split files `sites.yaml` (`sites:` only) and `land.yaml` (`crates/peaky-preset/src/project.rs`, `ProjectLayout`). Projects are self-contained (`modem_presets` / `environment_presets` in the project; no `$PEAKY_HOME` inheritance).
+- Slug fallback: `$PEAKY_HOME/projects/<slug>/` (`PEAKY_PROJECTS` overrides the projects root).
+- Test fixture: `tests/fixtures/peaky_home/projects/sample/config.yaml`
+- Model / I/O: `crates/peaky-preset/src/` (`model.rs` `Preset`, `io.rs` `load_preset` / `save_preset` / `load_preset_raw`)
 
 ## Schema (serve-only slim preset)
 
@@ -27,11 +27,11 @@ Read [MEMORY.md](../../MEMORY.md) first.
 
 Manual RF overrides are **not** in preset YAML. Use **`links/<a>/<b>.json`** with `manual: true` (see [manual-links](../manual-links/SKILL.md)).
 
-`load_preset` deep-merges global ← project. Writes prune keys equal to defaults.
+`load_preset` merges `config.yaml` with the split files, then validates. Writes go back to the file that owns each section.
 
 ## Land (v2)
 
-Project-only (`_PROJECT_ONLY_KEYS`). GDBs live under `projects/<slug>/data/`; import **registers** path + structured layer entries (no file copy).
+Lives in `land.yaml` (or `land:` in `config.yaml`). GDBs live under `projects/<slug>/data/`; import **registers** path + structured layer entries (no file copy).
 
 ```yaml
 land:
@@ -70,14 +70,14 @@ land:
 
 Optional `tags: [lowercase, …]` — UI filter labels only. Reject `sites.*.type` on load.
 
-Rules/skills: `sites-and-tags`, `manual-links` (when to add links; `advert_name` discipline).
+See AGENTS.md § Sites and tags and skill `manual-links` (when to add links).
 
-## Path helpers (`core/preset/paths.py`)
+## Path helpers (`crates/peaky-preset/src/paths.rs`)
 
-```python
-resolved_preset_cache_dir(preset_path)  # <preset>/.peaky/cache
-resolved_viewshed_root(preset_path)     # …/viewsheds
-resolved_viewshed_root(preset_path)
+```rust
+resolved_preset_cache_dir(preset_path)               // <project>/.peaky/cache
+resolved_viewshed_root(preset_path)                  // …/viewsheds
+resolved_skadi_mirror_dir_for_project(project_dir)   // …/skadi
 peaky_home()
 peaky_projects_dir()
 ```

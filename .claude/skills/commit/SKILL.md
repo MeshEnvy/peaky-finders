@@ -11,7 +11,7 @@ disable-model-invocation: true
 
 Parse `/commit` or a plain **commit** request the same way.
 
-Commits are for **git history** (bisect, review). User-facing release text goes in [`CHANGELOG.md`](../../CHANGELOG.md) **`## [Unreleased]`** — skill **`peaky-changelog`**. See [CONTRIBUTING.md](../../CONTRIBUTING.md) § Commit messages.
+Commits are for **git history** (bisect, review). User-facing release text goes in [`CHANGELOG.md`](../../../CHANGELOG.md) **`## [Unreleased]`** — skill **`peaky-changelog`**. See [CONTRIBUTING.md](../../../CONTRIBUTING.md) § Commit messages.
 
 ## Scope
 

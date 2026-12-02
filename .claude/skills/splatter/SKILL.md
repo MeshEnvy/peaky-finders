@@ -9,7 +9,7 @@ description: >-
 
 # Splatter
 
-Read [MEMORY.md](../../MEMORY.md) and [`splatter/README.md`](../../../splatter/README.md) first.
+Read [MEMORY.md](../../../MEMORY.md) and [`splatter/README.md`](../../../splatter/README.md) first.
 
 **Splatter** is Peaky's RF engine — ITU-R P.526-style knife-edge diffraction + FSPL over Skadi SRTM. Outputs are SPLAT-shaped: `output.ppm`, `output.kml`, `splat.png`, `manifest.json`.
 

@@ -7,13 +7,13 @@ description: >-
 
 # Peaky release
 
-Read [MEMORY.md](../../MEMORY.md) § Releases. Policy: [`docs/change-management.md`](../../docs/change-management.md). Workflow: [`.github/workflows/release.yml`](../../.github/workflows/release.yml).
+Read [MEMORY.md](../../../MEMORY.md) § Releases. Policy: [`docs/change-management.md`](../../../docs/change-management.md). Workflow: [`.github/workflows/release.yml`](../../../.github/workflows/release.yml).
 
 ## Preconditions
 
 1. `main` is green (`cargo test --locked`).
-2. User-facing changes since last tag are in [`CHANGELOG.md`](../../CHANGELOG.md) (not only in commits).
-3. Workspace `version` in root [`Cargo.toml`](../../Cargo.toml) matches the tag you are about to cut.
+2. User-facing changes since last tag are in [`CHANGELOG.md`](../../../CHANGELOG.md) (not only in commits).
+3. Workspace `version` in root [`Cargo.toml`](../../../Cargo.toml) matches the tag you are about to cut.
 
 ## Changelog promote
 
@@ -30,7 +30,7 @@ Skill for day-to-day entries: **`peaky-changelog`**.
 
 ## Version bump
 
-Set `version` in root [`Cargo.toml`](../../Cargo.toml) `[workspace.package]` (all crates inherit via `version.workspace = true`).
+Set `version` in root [`Cargo.toml`](../../../Cargo.toml) `[workspace.package]` (all crates inherit via `version.workspace = true`).
 
 Commit changelog promote + version bump on `main` before tagging.
 

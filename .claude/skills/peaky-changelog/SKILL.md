@@ -7,7 +7,7 @@ description: >-
 
 # Peaky changelog
 
-Policy: [`docs/change-management.md`](../../docs/change-management.md). Canonical file: [`CHANGELOG.md`](../../CHANGELOG.md).
+Policy: [`docs/change-management.md`](../../../docs/change-management.md). Canonical file: [`CHANGELOG.md`](../../../CHANGELOG.md).
 
 ## When to write
 

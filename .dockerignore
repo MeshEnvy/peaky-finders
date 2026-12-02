@@ -7,8 +7,8 @@ target
 .idea
 .vscode
 attic
-.cursor
-**/.cursor
+.claude
+**/.claude
 docs
 *.md
 !README.md

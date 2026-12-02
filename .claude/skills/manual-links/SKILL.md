@@ -7,13 +7,13 @@ description: >-
 
 # Manual links
 
-Read [MEMORY.md](../../MEMORY.md) first.
+Read [MEMORY.md](../../../MEMORY.md) first.
 
 ## Purpose
 
 Force-draw a site pair on the serve map when **P2P RF does not show the link** but field reality says the hop exists.
 
-Implementation: `peaky-serve/src/links.rs` — manual pairs skip P2P, render teal (`manual: true` on the pair file and in mesh GeoJSON).
+Implementation: `crates/peaky-serve/src/links.rs` — manual pairs skip P2P, render teal (`manual: true` on the pair file and in mesh GeoJSON).
 
 Computed and manual hops share **`links/<a>/<b>.json`**. RF rows get margins and `kind`; manual overrides add **`manual: true`** (sticky across RF refresh).
 
@@ -62,16 +62,7 @@ Edit or create the pair file (camelCase matches serve output):
 
 Library helper: `write_manual_link_override` in `peaky-preset` (finder patch uses this).
 
-## advert_name (site-bound radios)
-
-Book rows in `sites.yaml`:
-
-- **`advert_name`** is the **base only** (≤16 chars). Do not embed `{lora.sh}`.
-- Suffix comes from the fleet book `nodes.yaml` → `public_advert.name_suffix` (applied by envybot).
-- Expand toward site `name` up to 16 chars; use geographic names on-air (e.g. **Soldier Meadows**, not internal **SLPT** tags).
-- EIP tower pins without bound nodes should **not** carry `advert_name` (no radio apply target).
-
 ## Related
 
-- Rule: [sites-and-tags](../../.cursor/rules/sites-and-tags.mdc)
-- Skill: [peaky-preset](../../.cursor/skills/peaky-preset/SKILL.md)
+- [AGENTS.md](../../../AGENTS.md) § Sites and tags
+- Skill: [peaky-preset](../peaky-preset/SKILL.md)

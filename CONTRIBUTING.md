@@ -1,6 +1,6 @@
 # Contributing
 
-Peaky Finders is a Rust workspace with a browser UI served by `peaky serve`. Agent skills under `.cursor/skills/` cover release prep, presets, RF, and the web UI.
+Peaky Finders is a Rust workspace with a browser UI served by `peaky serve`. Agent rules are in [AGENTS.md](AGENTS.md); skills under `.claude/skills/` cover release prep, presets, RF, and the web UI.
 
 Read [MEMORY.md](MEMORY.md) before substantive changes.
 
@@ -29,7 +29,7 @@ perf(seek): trim peak scan to hop disc
 chore(ci): add release workflow
 ```
 
-Commits may stay granular. Group user-facing impact in **`## [Unreleased]`** (skill [`.cursor/skills/peaky-changelog/SKILL.md`](.cursor/skills/peaky-changelog/SKILL.md)).
+Commits may stay granular. Group user-facing impact in **`## [Unreleased]`** (skill [`.claude/skills/peaky-changelog/SKILL.md`](.claude/skills/peaky-changelog/SKILL.md)).
 
 ### Pull requests
 
@@ -37,11 +37,11 @@ Prefer PRs for non-trivial work. Squash title = conventional subject for git his
 
 ### Agents
 
-On `/commit`, follow [`.cursor/skills/commit/SKILL.md`](.cursor/skills/commit/SKILL.md). On user-visible ships, update `CHANGELOG.md` in the same change set.
+On `/commit`, follow [`.claude/skills/commit/SKILL.md`](.claude/skills/commit/SKILL.md). On user-visible ships, update `CHANGELOG.md` in the same change set.
 
 ## Opportunistic refactor
 
-**Mandatory.** Any edit that touches a file also extracts or dedups one safe incremental improvement in the same change set when the opportunity exists (pure helpers, shared constants, URL builders, duplicated logic). See [`.cursor/rules/opportunistic-refactor.mdc`](.cursor/rules/opportunistic-refactor.mdc).
+**Mandatory.** Any edit that touches a file also extracts or dedups one safe incremental improvement in the same change set when the opportunity exists (pure helpers, shared constants, URL builders, duplicated logic). See [AGENTS.md](AGENTS.md) § Opportunistic refactor.
 
 Map UI: `boot.js` orchestrates Vue stores + domain factories. New code goes in `stores/`, `map/`, `api/`, or `domains/*.js` — not in `domains/app.js`.
 
@@ -101,4 +101,4 @@ Map UI lives under `assets/static/project-map/`. Entry: `/static/project-map/mai
 
 ## Releases
 
-Publishing is tag-driven. [`CHANGELOG.md`](CHANGELOG.md) is the GitHub Release body source. Maintainer workflow: skill [`.cursor/skills/peaky-release/SKILL.md`](.cursor/skills/peaky-release/SKILL.md). Policy: [`docs/change-management.md`](docs/change-management.md).
+Publishing is tag-driven. [`CHANGELOG.md`](CHANGELOG.md) is the GitHub Release body source. Maintainer workflow: skill [`.claude/skills/peaky-release/SKILL.md`](.claude/skills/peaky-release/SKILL.md). Policy: [`docs/change-management.md`](docs/change-management.md).

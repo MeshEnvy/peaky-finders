@@ -7,7 +7,7 @@ description: >-
 
 # Peaky v5 dev workflow
 
-Read [MEMORY.md](../../MEMORY.md) for env vars and architecture.
+Read [MEMORY.md](../../../MEMORY.md) for env vars and architecture.
 
 For publishing releases, use skill `peaky-release`.
 
@@ -41,10 +41,6 @@ docker run --rm -p 8080:8080 \
 ```
 
 Image default: `peaky serve /project`. Skadi cache persists in the project mount. Extra args replace `serve` (e.g. `find path --help`).
-
-## v4 reference
-
-Python serve and batch logic live in `peaky-finders-v4/`. Port behavior from there; do not import or depend on v4 at runtime.
 
 ## One-off preset book maintenance
 
